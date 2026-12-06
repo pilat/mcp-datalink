@@ -53,7 +53,9 @@ export async function startContainers(): Promise<void> {
     .withTmpFs({ '/var/lib/mysql': 'rw' })
     .start();
 
-  TEST_MYSQL_URL = mysqlContainer.getConnectionUri();
+  // mysql2 >= 3.26 refuses RSA-key retrieval over plaintext (PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED);
+  // opt in for these throwaway local containers — no TLS possible without server certs anyway.
+  TEST_MYSQL_URL = `${mysqlContainer.getConnectionUri()}?allowPublicKeyRetrieval=true`;
   // Store in environment variable so test files can access it
   process.env.TEST_MYSQL_URL = TEST_MYSQL_URL;
   console.log(`MySQL ready on port ${mysqlContainer.getPort()}`);
