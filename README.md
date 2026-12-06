@@ -8,6 +8,8 @@ npx @pilat/mcp-datalink
 
 Works with Claude Desktop, Claude Code, Cursor, Cline, and any MCP-compatible client.
 
+Requires Node.js 22 or later; Node.js 22, 24, and 26 are tested in CI.
+
 ## Installation
 
 Add to your MCP client config file (see [config locations](#config-file-locations) below):
